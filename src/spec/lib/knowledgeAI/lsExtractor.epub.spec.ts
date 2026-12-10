@@ -11,10 +11,11 @@ import { lsExtractor } from '../../../lib/knowledgeAI/extractionProvider/lsExtra
 require('epub2');
 
 /**
- * Writes an uncompressed (STORE) zip archive, so the test does not depend on a zip library
- * that the code under test also uses.
+ * Writes a deflate-compressed zip archive, so the test does not depend on a zip library that
+ * the code under test also uses. Compression keeps the chapter text out of the raw bytes, so
+ * only a real zip read can find it.
  */
-const writeStoredZip = (
+const writeZip = (
   filePath: string,
   entries: { name: string; content: string }[]
 ): void => {
@@ -24,15 +25,17 @@ const writeStoredZip = (
 
   for (const entry of entries) {
     const name = Buffer.from(entry.name, 'utf8');
-    const data = Buffer.from(entry.content, 'utf8');
-    const crc = zlib.crc32(data);
+    const raw = Buffer.from(entry.content, 'utf8');
+    const crc = zlib.crc32(raw);
+    const data = zlib.deflateRawSync(raw);
 
     const local = Buffer.alloc(30);
     local.writeUInt32LE(0x04034b50, 0);
     local.writeUInt16LE(20, 4);
+    local.writeUInt16LE(8, 8);
     local.writeUInt32LE(crc, 14);
     local.writeUInt32LE(data.length, 18);
-    local.writeUInt32LE(data.length, 22);
+    local.writeUInt32LE(raw.length, 22);
     local.writeUInt16LE(name.length, 26);
     localParts.push(local, name, data);
 
@@ -40,9 +43,10 @@ const writeStoredZip = (
     central.writeUInt32LE(0x02014b50, 0);
     central.writeUInt16LE(20, 4);
     central.writeUInt16LE(20, 6);
+    central.writeUInt16LE(8, 10);
     central.writeUInt32LE(crc, 16);
     central.writeUInt32LE(data.length, 20);
-    central.writeUInt32LE(data.length, 24);
+    central.writeUInt32LE(raw.length, 24);
     central.writeUInt16LE(name.length, 28);
     central.writeUInt32LE(offset, 42);
     centralParts.push(central, name);
@@ -82,7 +86,7 @@ describe('lsExtractor (epub)', () => {
 
   it('extracts the text of every chapter of an epub file', async () => {
     const inputFile = path.join(tempDir, 'book.epub');
-    writeStoredZip(inputFile, [
+    writeZip(inputFile, [
       { name: 'mimetype', content: 'application/epub+zip' },
       {
         name: 'META-INF/container.xml',
