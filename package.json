@@ -78,7 +78,7 @@
     "pdf-parse": "1.1.4",
     "pdfjs": "2.5.4",
     "playwright": "1.66.1",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "srt-parser-2": "1.2.3",
     "uuid": "14.0.3"
   },
