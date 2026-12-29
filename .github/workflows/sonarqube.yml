@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   sonarqube:
-    name: "Cognigy-CLI - SonarQube Analysis"
+    name: "SonarQube Analysis"
     # Fork PRs get no secrets. Guarding the job rather than only the scan step
     # keeps a fork PR skipping cleanly instead of failing part-way.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
