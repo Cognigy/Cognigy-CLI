@@ -105,7 +105,7 @@
     "srt-parser-2": "1.2.3",
     "axios": "1.22.0",
     "tmp": "0.2.7",
-    "brace-expansion": "1.1.21",
+    "brace-expansion": "1.1.22",
     "google-gax": {
       "form-data": "4.0.7"
     },
