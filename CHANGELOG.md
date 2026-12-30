@@ -1,3 +1,9 @@
+## [2.2.11](https://github.com/Cognigy/Cognigy-CLI/compare/v2.2.10...v2.2.11) (2026-12-30)
+
+### Bug Fixes
+
+- **ci:** CGY-55212 publish to npm only from main ([#655](https://github.com/Cognigy/Cognigy-CLI/issues/655)) ([cfaff06](https://github.com/Cognigy/Cognigy-CLI/commit/cfaff0625e6ae325297cdac51caa428ac60766bc))
+
 ## [2.2.10](https://github.com/Cognigy/Cognigy-CLI/compare/v2.2.9...v2.2.10) (2026-11-16)
 
 ### Bug Fixes
