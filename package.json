@@ -49,7 +49,7 @@
   },
   "dependencies": {
     "@cognigy/rest-api-client": "2026.24.0",
-    "@google-cloud/translate": "9.4.2",
+    "@google-cloud/translate": "10.0.1",
     "@istanbuljs/nyc-config-typescript": "1.0.2",
     "@langchain/community": "1.1.29",
     "@langchain/core": "1.5.7",
